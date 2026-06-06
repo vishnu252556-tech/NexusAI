@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusAI — Intelligent Chat Assistant</title>
+  <meta name="description" content="NexusAI — Your intelligent AI companion powered by Gemini. Ask anything from coding to creativity." />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚀</text></svg>" />
+</head>
+<body>
+
+<!-- ═══════════════════════════  SIDEBAR  ════════════════════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <div class="logo">N</div>
+    <span class="logo-text">NexusAI</span>
+    <button class="new-chat-btn" id="newChatBtn" title="New Chat">
+      ✏️
+    </button>
+  </div>
+
+  <div class="sidebar-search">
+    🔍
+    <input type="text" placeholder="Search conversations..." id="searchInput" />
+  </div>
+
+  <ul class="chat-list" id="chatList">
+    <!-- Chat history will be populated here -->
+  </ul>
+
+  <div class="sidebar-footer">
+    <div class="user-avatar">U</div>
+    <div class="user-info">
+      <div class="user-name">You</div>
+      <div class="user-plan">Free Plan</div>
+    </div>
+    <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+      🌙
+    </button>
+  </div>
+</aside>
+
+<!-- ════════════════════════  MAIN CONTENT  ══════════════════════════════════ -->
+<main class="main">
+
+  <!-- Top navigation bar -->
+  <nav class="topbar">
+    <button class="hamburger" id="hamburgerBtn">☰</button>
+    <div class="model-badge">
+      <span class="model-dot"></span>
+      <span>Gemini 2.5 Flash</span>
+    </div>
+    <button class="theme-toggle mobile-theme" id="themeToggleMobile" title="Toggle theme">
+      🌙
+    </button>
+  </nav>
+
+  <!-- ── Welcome / Empty state ─────────────────────────────────────────────── -->
+  <section class="welcome-screen" id="welcomeScreen">
+    <div class="welcome-content">
+      <div class="ai-orb">🚀</div>
+      <h1 class="welcome-title">Hello, I'm <em>Nexus</em></h1>
+      <p class="welcome-subtitle">Your intelligent AI companion. Ask me anything — from coding to creativity, science to storytelling.</p>
+      
+      <div class="suggestion-grid">
+        <button class="suggestion-chip" data-prompt="Explain quantum computing in simple terms">
+          ⚛️ Quantum Computing
+        </button>
+        <button class="suggestion-chip" data-prompt="Write a Python function to reverse a linked list">
+          🐍 Reverse a List
+        </button>
+        <button class="suggestion-chip" data-prompt="Give me 5 creative startup ideas for 2025">
+          💡 Startup Ideas
+        </button>
+        <button class="suggestion-chip" data-prompt="Write a short poem about the ocean at midnight">
+          ✍️ Poetry
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Chat messages area ────────────────────────────────────────────────── -->
+  <div class="chat-area" id="chatArea">
+    <!-- Messages injected here by JS -->
+  </div>
+
+  <!-- ── Input bar ─────────────────────────────────────────────────────────── -->
+  <div class="input-wrapper">
+    <div class="input-bar" id="inputBar">
+      <div class="input-inner">
+        <textarea
+          id="messageInput"
+          placeholder="Ask Nexus anything... (Shift+Enter for new line)"
+          rows="1"
+          maxlength="4000"
+          autocomplete="off"
+        ></textarea>
+        <div class="input-actions">
+          <span class="char-counter" id="charCounter">0 / 4000</span>
+          <button class="send-btn" id="sendBtn" disabled title="Send message (Enter)">
+            ➤
+          </button>
+        </div>
+      </div>
+    </div>
+    <p class="disclaimer">NexusAI can make mistakes. Verify important information.</p>
+  </div></main>
+
+<!-- ══════════════════════  SIDEBAR OVERLAY (mobile)  ════════════════════════ -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ══════════════════════════  TOAST  ═══════════════════════════════════════ -->
+<div class="toast" id="toast"></div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>

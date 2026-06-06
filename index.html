@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusAI — Your Intelligent Assistant</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <!-- Premium fonts: Syne (display) + DM Sans (body) -->
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet" />
+  <!-- Lucide icons -->
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.js"></script>
+  <!-- Marked.js for markdown rendering -->
+  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+
+<!-- ═══════════════════════════  SIDEBAR  ════════════════════════════════════ -->
+<aside class="sidebar" id="sidebar">
+  <div class="sidebar-header">
+    <!-- Logo -->
+    <div class="logo">
+      <div class="logo-icon">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+          <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M2 17l10 5 10-5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M2 12l10 5 10-5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="logo-text">NexusAI</span>
+    </div>
+    <!-- New chat button -->
+    <button class="new-chat-btn" id="newChatBtn" title="New Chat">
+      <i data-lucide="square-pen" width="18" height="18"></i>
+    </button>
+  </div>
+
+  <!-- Search conversations -->
+  <div class="sidebar-search">
+    <i data-lucide="search" width="15" height="15"></i>
+    <input type="text" placeholder="Search conversations…" id="searchInput" />
+  </div>
+
+  <!-- Chat history list -->
+  <div class="chat-history-label">Recent</div>
+  <ul class="chat-list" id="chatList">
+    <!-- Populated by JS -->
+  </ul>
+
+  <!-- Sidebar footer -->
+  <div class="sidebar-footer">
+    <div class="user-profile">
+      <div class="user-avatar">U</div>
+      <div class="user-info">
+        <span class="user-name">You</span>
+        <span class="user-plan">Free Plan</span>
+      </div>
+    </div>
+    <!-- Theme toggle -->
+    <button class="theme-toggle" id="themeToggle" title="Toggle theme">
+      <i data-lucide="sun" width="16" height="16" id="themeIcon"></i>
+    </button>
+  </div>
+</aside>
+
+<!-- ════════════════════════  MAIN CONTENT  ══════════════════════════════════ -->
+<main class="main" id="main">
+
+  <!-- Top navigation bar -->
+  <nav class="topbar">
+    <!-- Mobile: hamburger menu -->
+    <button class="hamburger" id="hamburgerBtn" aria-label="Toggle sidebar">
+      <i data-lucide="menu" width="20" height="20"></i>
+    </button>
+    <!-- Current chat model label -->
+    <div class="model-badge">
+      <div class="model-dot"></div>
+      <span>Gemini 1.5 Flash</span>
+    </div>
+    <!-- Mobile theme toggle -->
+    <button class="theme-toggle mobile-theme" id="themeToggleMobile" title="Toggle theme">
+      <i data-lucide="sun" width="16" height="16" id="themeIconMobile"></i>
+    </button>
+  </nav>
+
+  <!-- ── Welcome / Empty state ─────────────────────────────────────────────── -->
+  <section class="welcome-screen" id="welcomeScreen">
+    <div class="welcome-glow"></div>
+    <div class="welcome-content">
+      <!-- Animated AI orb -->
+      <div class="ai-orb">
+        <div class="orb-ring orb-ring-1"></div>
+        <div class="orb-ring orb-ring-2"></div>
+        <div class="orb-ring orb-ring-3"></div>
+        <div class="orb-core">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none">
+            <path d="M12 2L2 7l10 5 10-5-10-5z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M2 17l10 5 10-5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M2 12l10 5 10-5" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+          </svg>
+        </div>
+      </div>
+      <h1 class="welcome-title">Hello, I'm <em>Nexus</em></h1>
+      <p class="welcome-subtitle">Your intelligent AI companion. Ask me anything — from code to creativity.</p>
+
+      <!-- Suggestion chips -->
+      <div class="suggestion-grid">
+        <button class="suggestion-chip" data-prompt="Explain quantum computing in simple terms">
+          <i data-lucide="atom" width="16" height="16"></i>
+          <span>Explain quantum computing</span>
+        </button>
+        <button class="suggestion-chip" data-prompt="Write a Python function to reverse a linked list">
+          <i data-lucide="code-2" width="16" height="16"></i>
+          <span>Reverse a linked list in Python</span>
+        </button>
+        <button class="suggestion-chip" data-prompt="Give me 5 creative startup ideas for 2025">
+          <i data-lucide="lightbulb" width="16" height="16"></i>
+          <span>5 creative startup ideas</span>
+        </button>
+        <button class="suggestion-chip" data-prompt="Write a short poem about the ocean at midnight">
+          <i data-lucide="pen-line" width="16" height="16"></i>
+          <span>Poem about the midnight ocean</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Chat messages area ────────────────────────────────────────────────── -->
+  <div class="chat-area" id="chatArea">
+    <!-- Messages injected here by JS -->
+  </div>
+
+  <!-- ── Input bar ─────────────────────────────────────────────────────────── -->
+  <div class="input-wrapper">
+    <div class="input-bar" id="inputBar">
+      <div class="input-inner">
+        <textarea
+          id="messageInput"
+          placeholder="Message Nexus…"
+          rows="1"
+          maxlength="4000"
+          autocomplete="off"
+        ></textarea>
+        <div class="input-actions">
+          <span class="char-counter" id="charCounter">0 / 4000</span>
+          <button class="send-btn" id="sendBtn" disabled title="Send message">
+            <i data-lucide="arrow-up" width="18" height="18"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+    <p class="disclaimer">NexusAI can make mistakes. Verify important information.</p>
+  </div>
+
+</main>
+
+<!-- ══════════════════════  SIDEBAR OVERLAY (mobile)  ════════════════════════ -->
+<div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+<!-- ══════════════════════════  TOAST  ═══════════════════════════════════════ -->
+<div class="toast" id="toast"></div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
